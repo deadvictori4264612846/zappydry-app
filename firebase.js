@@ -2,6 +2,10 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
+// para React Native Auth persistence
+import { initializeAuth, getReactNativePersistence } from "firebase/auth";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 const firebaseConfig = {
   apiKey: "AIzaSyAM5KqEXil_AyDdba44OGOnvDSrIWpR_1o",
   authDomain: "meuprojetodesenrolado.firebaseapp.com",
@@ -12,13 +16,15 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+// Firestore + Storage normais
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 
-try {
- 
-  console.log("firebase.js carregado — db:", !!db, "storage:", !!storage);
-} catch (e) {
-  
-  console.log("Erro no debug do firebase:", e);
-}
+// Inicializa Auth com persistência em AsyncStorage (React Native)
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage)
+});
+
+// debug
+console.log("firebase.js carregado — db:", !!db, "storage:", !!storage, "auth:", !!auth);
