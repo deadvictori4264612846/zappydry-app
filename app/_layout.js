@@ -1,8 +1,8 @@
-// app/_layout.js
+
 import React, { useEffect } from "react";
 import { Stack } from "expo-router";
 import { signInAnonymously } from "firebase/auth";
-import "../firebase"; // garante que firebase.js rode (mas vamos importar auth abaixo)
+import "../firebase"; 
 import { auth } from "../firebase";
 import { CartProvider } from "../context/CartContext";
 

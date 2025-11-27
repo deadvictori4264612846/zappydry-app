@@ -8,7 +8,7 @@ export default function ProductList({ navigation }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // se db for placeholder, evita executar onSnapshot
+    
     if (!db || !collection) {
       setLoading(false);
       return;

@@ -1,8 +1,8 @@
-// app/cart.js
+
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet, FlatList, Image } from "react-native";
 import { useRouter } from "expo-router";
-import { useCart } from "../context/CartContext"; // importa do context/CartContext.js
+import { useCart } from "../context/CartContext"; 
 
 export default function CartPage() {
   const { items, total, clearCart } = useCart();

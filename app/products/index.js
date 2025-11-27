@@ -1,4 +1,4 @@
-// app/products/index.js
+
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { collection, getDocs } from "firebase/firestore";
@@ -11,7 +11,7 @@ const SIZES = ["P","M","G"];
 export default function ProductsList() {
   const [produtos, setProdutos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectedSize, setSelectedSize] = useState({}); // { [productId]: "M" }
+  const [selectedSize, setSelectedSize] = useState({}); 
   const router = useRouter();
   const { addToCart, items } = useCart();
 
@@ -40,10 +40,10 @@ export default function ProductsList() {
 
   function handleAdd(product) {
     const size = selectedSize[product.id] || "M";
-    // normalizar campo imagem
+    
     const p = { id: product.id, nome: product.nome, preco: product.preco, imagem: product.imagem || product.image || product.imageUrl || "" };
     addToCart(p, size);
-    // feedback simples (pode usar Toast)
+    
     console.log("Adicionado ao carrinho:", p.nome, "size:", size);
   }
 
@@ -90,7 +90,7 @@ export default function ProductsList() {
         })}
       </ScrollView>
 
-      {/* botão flutuante do carrinho */}
+      
       <TouchableOpacity style={styles.cartFab} onPress={() => router.push("/cart")}>
         <Text style={styles.cartFabTxt}>Carrinho ({items.length})</Text>
       </TouchableOpacity>

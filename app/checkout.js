@@ -1,4 +1,4 @@
-// app/checkout.js
+
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
 import { useCart } from "../context/CartContext";
@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 export default function Checkout() {
   const { items, total, clearCart } = useCart();
   const router = useRouter();
-  const [method, setMethod] = useState(null); // 'pix' | 'boleto' | null
+  const [method, setMethod] = useState(null); 
 
   function handleConfirm() {
     if (!method) {
@@ -16,7 +16,7 @@ export default function Checkout() {
     }
 
     if (method === "boleto") {
-      // decorativo: mostra mensagem e limpa carrinho
+      
       Alert.alert("Boleto enviado", "O boleto foi enviado para seu e-mail. Você tem 3 dias úteis para realizar o pagamento.");
       clearCart();
       router.replace("/products");
@@ -44,7 +44,7 @@ export default function Checkout() {
         <Text style={[styles.optionTxt, method === "boleto" && styles.optionTxtActive]}>Boleto</Text>
       </TouchableOpacity>
 
-      {/* mensagens decorativas */}
+     
       {method === "boleto" && (
         <View style={styles.messageBox}>
           <Text>O boleto será enviado para o seu e-mail. Você tem <Text style={{fontWeight:"700"}}>3 dias úteis</Text> para realizar o pagamento.</Text>

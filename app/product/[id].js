@@ -1,4 +1,4 @@
-// app/product/[id].js
+
 import React, { useEffect, useState, useRef } from "react";
 import {
   View,
@@ -28,7 +28,7 @@ export default function ProductDetail() {
   const [loading, setLoading] = useState(true);
   const [selectedSize, setSelectedSize] = useState("M");
 
-  // toast animation state/refs
+
   const [animationVisible, setAnimationVisible] = useState(false);
   const toastOpacity = useRef(new Animated.Value(0)).current;
   const toastTranslate = useRef(new Animated.Value(-8)).current;
@@ -39,7 +39,7 @@ export default function ProductDetail() {
     let mounted = true;
     async function carregar() {
       try {
-        const dref = doc(db, "produtos", id); // certifique-se que sua coleção se chama "produtos"
+        const dref = doc(db, "produtos", id); 
         const snap = await getDoc(dref);
         if (snap.exists()) {
           if (mounted) setProduto({ id: snap.id, ...snap.data() });
@@ -67,7 +67,7 @@ export default function ProductDetail() {
   }
 
   function hideToast(after = 0) {
-    // fade out after `after` ms
+
     navTimeoutRef.current = setTimeout(() => {
       Animated.parallel([
         Animated.timing(toastOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
@@ -88,12 +88,12 @@ export default function ProductDetail() {
 
     addToCart(p, selectedSize);
 
-    // mostrar toast e aguardar antes de navegar
+    
     showToast("Produto adicionado ao carrinho");
-    // mantemos o toast visível 1000ms, depois esmaece e navegamos
+
     hideToast(1000);
 
-    // navegar um pouco depois (dar tempo do usuário ver o toast) — 1200ms
+  
     navTimeoutRef.current = setTimeout(() => {
       router.push("/cart");
     }, 1200);
@@ -111,7 +111,7 @@ export default function ProductDetail() {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* Toast overlay */}
+      
       {animationVisible && (
         <Animated.View
           pointerEvents="none"
@@ -128,7 +128,7 @@ export default function ProductDetail() {
       )}
 
       <View style={styles.container}>
-        {/* botão voltar */}
+        
         <TouchableOpacity style={styles.backBtn} onPress={() => router.push("/products")}>
           <Text style={styles.backText}>← Voltar para produtos</Text>
         </TouchableOpacity>
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   addBtn: { marginTop: 14, backgroundColor: "#0b74ff", paddingVertical: 12, borderRadius: 8, alignItems: "center" },
   addTxt: { color: "#fff", fontWeight: "700" },
 
-  // toast
+ 
   toast: {
     position: "absolute",
     top: 14,
